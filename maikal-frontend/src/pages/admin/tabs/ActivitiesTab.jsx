@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { api } from '../../../utils/api';
 import { toast } from '../../../components/Toast';
 import Modal from '../Modal';
+import ImageResizerModal from '../ImageResizerModal';
 
 const EMPTY = { title_en:'', title_hi:'', content_en:'', content_hi:'' };
 
@@ -23,7 +24,8 @@ export default function ActivitiesTab() {
   const [editing, setEditing]           = useState(null);
   const [form, setForm]                 = useState(EMPTY);
   const [existingImages, setExisting]   = useState([]);
-  const [imgFiles, setImgFiles]         = useState([]);
+  const [newImages, setNewImages]       = useState([]); // [{ file, preview }]
+  const [resizeTarget, setResizeTarget] = useState(null); // { type: 'new'|'existing', index, file?, src?, name }
   const [saving, setSaving]             = useState(false);
 
   const load = () => api.get('/activities').then(d => setItems(d.data || [])).catch(() => {});
@@ -33,12 +35,29 @@ export default function ActivitiesTab() {
     setEditing(a);
     setForm(a ? { title_en: a.title_en||'', title_hi: a.title_hi||'', content_en: a.content_en||'', content_hi: a.content_hi||'' } : EMPTY);
     setExisting(a ? getImages(a.images) : []);
-    setImgFiles([]);
+    setNewImages([]);
+    setResizeTarget(null);
     setModal(true);
+  };
+
+  const handleFilesSelected = (e) => {
+    const files = Array.from(e.target.files || []);
+    if (!files.length) return;
+    const added = files.map(f => ({ file: f, preview: URL.createObjectURL(f) }));
+    setNewImages(prev => [...prev, ...added].slice(0, 10));
+    e.target.value = '';
   };
 
   const removeExistingImage = (idx) => {
     setExisting(prev => prev.filter((_, i) => i !== idx));
+  };
+
+  const removeNewImage = (idx) => {
+    setNewImages(prev => {
+      const target = prev[idx];
+      if (target?.preview?.startsWith('blob:')) URL.revokeObjectURL(target.preview);
+      return prev.filter((_, i) => i !== idx);
+    });
   };
 
   const save = async () => {
@@ -46,7 +65,7 @@ export default function ActivitiesTab() {
     try {
       const fd = new FormData();
       Object.entries(form).forEach(([k, v]) => fd.append(k, v));
-      imgFiles.forEach(f => fd.append('images', f));
+      newImages.forEach(item => fd.append('images', item.file));
 
       if (editing) {
         fd.append('existing_images', JSON.stringify(existingImages));
@@ -117,30 +136,83 @@ export default function ActivitiesTab() {
           <div className="form-group"><label>Content (English)</label><textarea rows={4} value={form.content_en} onChange={set('content_en')} /></div>
           <div className="form-group"><label>सामग्री (हिंदी)</label><textarea rows={4} value={form.content_hi} onChange={set('content_hi')} /></div>
           <div className="form-group">
-            <label>Images (up to 10)</label>
+            <label>Images (up to 10) — click ✂️ on any image to resize, crop or compress</label>
+
             {editing && existingImages.length > 0 && (
-              <div style={{display:'flex',gap:8,flexWrap:'wrap',marginBottom:10,marginTop:4}}>
+              <div style={{display:'flex',gap:10,flexWrap:'wrap',marginBottom:10,marginTop:6}}>
                 {existingImages.map((img, i) => (
-                  <div key={i} style={{position:'relative',display:'inline-block'}}>
-                    <img src={img} alt="" style={{width:64,height:64,objectFit:'cover',borderRadius:6,border:'1px solid #e5e7eb'}}/>
+                  <div key={`ex-${i}`} className="admin-img-thumb-card">
+                    <img src={img} alt="" />
                     <button
                       type="button"
+                      className="admin-img-thumb-remove"
                       onClick={() => removeExistingImage(i)}
                       title="Remove image"
-                      style={{
-                        position:'absolute',top:-6,right:-6,width:20,height:20,borderRadius:'50%',
-                        background:'#dc2626',color:'#fff',border:'none',fontSize:'12px',
-                        cursor:'pointer',display:'flex',alignItems:'center',justifyContent:'center',lineHeight:1
-                      }}
                     >×</button>
+                    <button
+                      type="button"
+                      className="admin-img-thumb-resize"
+                      onClick={() => setResizeTarget({ type: 'existing', index: i, src: img, name: `activity-${i + 1}.jpg` })}
+                      title="Resize / Crop / Compress"
+                    >✂️ Resize</button>
                   </div>
                 ))}
               </div>
             )}
-            <input type="file" accept="image/*" multiple onChange={e => setImgFiles(Array.from(e.target.files))} />
-            {imgFiles.length > 0 && <small style={{color:'#6b7280',display:'block',marginTop:4}}>{imgFiles.length} new image(s) selected</small>}
+
+            {newImages.length > 0 && (
+              <div style={{display:'flex',gap:10,flexWrap:'wrap',marginBottom:10,marginTop:6}}>
+                {newImages.map((item, i) => (
+                  <div key={`new-${i}`} className="admin-img-thumb-card">
+                    <img src={item.preview} alt="" />
+                    <button
+                      type="button"
+                      className="admin-img-thumb-remove"
+                      onClick={() => removeNewImage(i)}
+                      title="Remove image"
+                    >×</button>
+                    <button
+                      type="button"
+                      className="admin-img-thumb-resize"
+                      onClick={() => setResizeTarget({ type: 'new', index: i, file: item.file, name: item.file.name })}
+                      title="Resize / Crop / Compress"
+                    >✂️ {(item.file.size / 1024).toFixed(0)} KB</button>
+                  </div>
+                ))}
+              </div>
+            )}
+
+            <input type="file" accept="image/*" multiple onChange={handleFilesSelected} />
+            {newImages.length > 0 && (
+              <small style={{color:'#6b7280',display:'block',marginTop:4}}>
+                {newImages.length} new image(s) ready — click <strong>✂️</strong> on any preview to edit size/quality.
+              </small>
+            )}
           </div>
         </Modal>
+      )}
+
+      {resizeTarget && (
+        <ImageResizerModal
+          file={resizeTarget.file}
+          src={resizeTarget.src}
+          filename={resizeTarget.name}
+          defaultRatio="4:3"
+          onApply={(resizedFile, resizedPreview, info) => {
+            if (resizeTarget.type === 'new') {
+              setNewImages(prev => prev.map((item, i) => (
+                i === resizeTarget.index ? { file: resizedFile, preview: resizedPreview } : item
+              )));
+            } else {
+              // Replace existing image with newly resized File to be uploaded on Save
+              setExisting(prev => prev.filter((_, i) => i !== resizeTarget.index));
+              setNewImages(prev => [...prev, { file: resizedFile, preview: resizedPreview }]);
+            }
+            setResizeTarget(null);
+            toast(`Image updated (${info.width}×${info.height}, ${(info.size / 1024).toFixed(0)} KB)`);
+          }}
+          onClose={() => setResizeTarget(null)}
+        />
       )}
     </div>
   );

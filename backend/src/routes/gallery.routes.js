@@ -18,7 +18,9 @@ router.get('/', async (req, res) => {
 // POST add image (admin) — supports file upload or image_url
 router.post('/', authenticate, upload.single('image'), async (req, res) => {
   try {
-    const { caption_en, caption_hi, category } = req.body;
+    const caption_en = req.body.caption_en ? String(req.body.caption_en).trim().slice(0, 75) : '';
+    const caption_hi = req.body.caption_hi ? String(req.body.caption_hi).trim().slice(0, 75) : '';
+    const { category } = req.body;
     const image_url = req.file ? await upload.getFileUrl(req.file) : req.body.image_url;
     if (!image_url) return res.status(400).json({ success: false, message: 'Image file or image_url is required' });
 
@@ -32,8 +34,12 @@ router.post('/', authenticate, upload.single('image'), async (req, res) => {
 // PUT update image caption/category (admin)
 router.put('/:id', authenticate, upload.single('image'), async (req, res) => {
   try {
-    const { caption_en, caption_hi, category } = req.body;
-    const update = { caption_en, caption_hi, category };
+    const caption_en = req.body.caption_en !== undefined ? String(req.body.caption_en).trim().slice(0, 75) : undefined;
+    const caption_hi = req.body.caption_hi !== undefined ? String(req.body.caption_hi).trim().slice(0, 75) : undefined;
+    const { category } = req.body;
+    const update = { category };
+    if (caption_en !== undefined) update.caption_en = caption_en;
+    if (caption_hi !== undefined) update.caption_hi = caption_hi;
     if (req.file) {
       update.image_url = await upload.getFileUrl(req.file);
     }

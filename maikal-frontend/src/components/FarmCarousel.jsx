@@ -22,31 +22,11 @@ export default function FarmCarousel() {
   }, []);
 
   useEffect(() => {
-    Promise.all([
-      api.get('/activities').catch(() => ({ data: [] })),
-      api.get('/gallery').catch(() => ({ data: [] }))
-    ])
-      .then(([actRes, galRes]) => {
-        const activities = actRes.data || [];
+    api.get('/gallery')
+      .then((galRes) => {
         const gallery = galRes.data || [];
 
-        // Dynamic activity slides
-        const actSlides = activities
-          .filter(a => a.images && a.images.length > 0)
-          .flatMap(a => {
-            const imgs = Array.isArray(a.images) ? a.images : [a.images];
-            return imgs.map(img => ({
-              ...a,
-              img,
-              icon: '🌱',
-              en: a.title_en || 'Activity',
-              hi: a.title_hi || 'गतिविधि',
-              content_en: a.content_en,
-              content_hi: a.content_hi,
-            }));
-          });
-
-        // Dynamic gallery slides
+        // Dynamic gallery slides only (Photo Gallery stays separate from Activities)
         const galSlides = gallery
           .filter(g => g.image_url)
           .map(g => ({
@@ -59,7 +39,7 @@ export default function FarmCarousel() {
             content_hi: g.caption_hi,
           }));
 
-        setSlides([...actSlides, ...galSlides]);
+        setSlides(galSlides);
       })
       .catch(() => {
         setSlides([]);
@@ -98,33 +78,33 @@ export default function FarmCarousel() {
   return (
     <section className="farm-section" id="farm">
       <div className="section-header">
-        <span className="section-tag">{t('Photo Gallery', 'फोटो गैलरी')}</span>
-        <h2>{t("Straight From Nature's Heart", 'प्रकृति के हृदय से सीधे')}</h2>
-        <p>{t('Real farms, real people, real purity', 'असली खेत, असली लोग, असली शुद्धता')}</p>
+        <span className="section-tag">{t('Photo Gallery', 'झलकियाँ')}</span>
+        <h2>{t("Glimpses of Our Initiative", 'प्रमुख झलकियाँ')}</h2>
+        <p>{t('Capturing Our Collective Efforts Towards Environmental Conservation and Sustainable Development', 'पर्यावरण संरक्षण एवं सतत विकास की दिशा में हमारे सामूहिक प्रयासों की झलकियाँ')}</p>
       </div>
 
       {loading ? (
         <div className="spinner-wrap"><div className="spinner" /></div>
       ) : (
-        <div className="farm-carousel-wrap">
-          <div className="farm-carousel" style={{ transform: `translateX(-${pct}%)`, justifyContent: slides.length < slidesPerView ? 'center' : 'flex-start' }}>
-            {slides.map((s, i) => (
-              <div key={i} className="farm-slide" style={{ width: `${100 / slidesPerView}%`, flex: `0 0 ${100 / slidesPerView}%`, cursor: 'pointer' }} onClick={() => setLightboxIndex(i)}>
-                <img src={s.img} alt={lang === 'hi' ? s.hi : s.en} />
-                <div className="farm-slide-caption">
-                  <span>{s.icon}</span>
-                  <span>{lang === 'hi' ? s.hi : s.en}</span>
+        <div className="farm-gallery-wrap">
+          <div className="farm-gallery-viewport">
+            <div className="farm-carousel" style={{ transform: `translateX(-${pct}%)`, justifyContent: slides.length < slidesPerView ? 'center' : 'flex-start' }}>
+              {slides.map((s, i) => (
+                <div key={i} className="farm-gallery-slide" style={{ width: `${100 / slidesPerView}%`, flex: `0 0 ${100 / slidesPerView}%` }}>
+                  <div className="farm-gallery-card" onClick={() => setLightboxIndex(i)}>
+                    <img src={s.img} alt={lang === 'hi' ? s.hi : s.en} loading="lazy" />
+                  </div>
                 </div>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
           {maxIdx > 0 && (
             <>
-              <button className="carousel-btn carousel-prev" onClick={() => move(-1)}>&#8249;</button>
-              <button className="carousel-btn carousel-next" onClick={() => move(1)}>&#8250;</button>
-              <div className="carousel-dots">
+              <button type="button" className="carousel-btn carousel-prev farm-gallery-nav-btn" onClick={() => move(-1)} aria-label="Previous">&#8249;</button>
+              <button type="button" className="carousel-btn carousel-next farm-gallery-nav-btn" onClick={() => move(1)} aria-label="Next">&#8250;</button>
+              <div className="farm-gallery-dots">
                 {Array.from({ length: maxIdx + 1 }).map((_, i) => (
-                  <button key={i} className={`carousel-dot${i === idx ? ' active' : ''}`} onClick={() => setIdx(i)} />
+                  <button type="button" key={i} className={`carousel-dot${i === idx ? ' active' : ''}`} onClick={() => setIdx(i)} aria-label={`Slide ${i + 1}`} />
                 ))}
               </div>
             </>

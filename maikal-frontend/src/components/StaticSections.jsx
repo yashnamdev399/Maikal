@@ -130,7 +130,7 @@ export function PromoBanner() {
 
 /* ── Testimonials — DYNAMIC from API ── */
 const STATIC_TESTIMONIALS = [
-  { id:'s1', quote_en:'The turmeric and mustard from Maikal are absolutely pure. You can taste the difference — no bitterness, just natural flavour. My whole family loves it!', quote_hi:'मेकल की हल्दी और राई बिल्कुल शुद्ध हैं। फर्क साफ महसूस होता है — कोई कड़वाहट नहीं, बस प्राकृतिक स्वाद।', name:'Sunita Verma', meta_en:'Bhopal • Customer since 2023', meta_hi:'भोपाल • 2023 से ग्राहक', avatar:'👩', rating:5 },
+  { id:'s1', quote_en:'The turmeric and mustard from Maikal are absolutely pure. You can taste the difference — no bitterness, just natural flavour. My whole family loves it!', quote_hi:'मैकल की हल्दी और राई बिल्कुल शुद्ध हैं। फर्क साफ महसूस होता है — कोई कड़वाहट नहीं, बस प्राकृतिक स्वाद।', name:'Sunita Verma', meta_en:'Bhopal • Customer since 2023', meta_hi:'भोपाल • 2023 से ग्राहक', avatar:'👩', rating:5 },
   { id:'s2', quote_en:"Ordered the desi chana and besan together. Delivery was quick and the packaging was thoughtful. The besan makes the softest rotis I've ever had!", quote_hi:'देसी चना और बेसन एक साथ मंगाया। डिलीवरी जल्दी हुई और पैकेजिंग बहुत अच्छी थी।', name:'Rajesh Patel', meta_en:'Indore • Customer since 2022', meta_hi:'इंदौर • 2022 से ग्राहक', avatar:'👨', rating:5 },
   { id:'s3', quote_en:"As a farmer from Narmada valley, I'm proud to be part of this initiative. Maikal supports us fairly and helps us reach customers who truly value natural produce.", quote_hi:'नर्मदा घाटी के किसान के रूप में, मुझे इस पहल का हिस्सा होने पर गर्व है।', name:'Ramesh Yadav', meta_en:'Hoshangabad • Farmer Partner', meta_hi:'होशंगाबाद • किसान साझेदार', avatar:'👨‍🌾', rating:5 },
 ];
@@ -257,10 +257,10 @@ export function AboutSection() {
       <div className="about-grid">
         <div className="about-img-col">
           <div className="about-img-main">
-            <img src="/images/jonathan-kemper-1HHrdIoLFpU-unsplash.jpg" alt="Maikal Natural Foundation"/>
+            <img src="/images/about-main.jpg" alt="Maikal Natural Foundation"/>
           </div>
           <div className="about-img-small">
-            <img src="/images/gowtham-agm-_bd9U-w9a50-unsplash.jpg" alt="Women farmers"/>
+            <img src="/images/about-secondary.jpg" alt="Narmada Valley Farming"/>
           </div>
           <div className="about-badge-float">
             <span className="ab-num">12+</span>
@@ -269,9 +269,16 @@ export function AboutSection() {
         </div>
         <div className="about-content">
           <span className="section-tag">{t('About Us','हमारे बारे में')}</span>
-          <h2>{t('Maikal Natural Foundation','मेकल नेचुरल फाउंडेशन')}</h2>
-          <p className="about-tagline">{t("A Product from Maa Narmada's Ecosystem","माँ नर्मदा के पारिस्थितिकी तंत्र का एक उत्पाद")}</p>
-         <p>{t('The organization promotes natural farming through farmer awareness and training, empowers women Self-Help Groups (SHGs) for livelihood generation and value-added production using traditional practices such as preparing non-polished pulses through ghatti, and enables market access for natural produce, including direct sales to consumers. It also supports environmental conservation, focusing on soil health, biodiversity, and river catchment protection.','मेकल नेचुरल फाउंडेशन मध्य प्रदेश में प्राकृतिक, रसायन मुक्त खेती को बढ़ावा देने और महिला स्वयं सहायता समूहों को सशक्त बनाने के लिए समर्पित है।')}</p>
+          <h2>{t('Maikal Natural Foundation','मैकल नैचुरल फाउंडेशन')}</h2>
+        
+          <p>{t(
+            'Maikal Natural Foundation (MNF) is a not-for-profit organisation incorporated in 2013 under Section 8 of the Companies Act, working towards environmental conservation, ecological restoration, climate resilient agriculture and sustainable rural development, with a special focus on the Narmada River Basin in Madhya Pradesh.',
+            'मैकल नैचुरल फाउंडेशन (MNF) वर्ष 2013 में कंपनी अधिनियम की धारा 8 के अंतर्गत पंजीकृत एक गैर-लाभकारी संस्था है, जो मध्य प्रदेश में नर्मदा नदी बेसिन पर विशेष ध्यान केंद्रित करते हुए पर्यावरण संरक्षण, पारिस्थितिक पुनर्स्थापन, जलवायु अनुकूल कृषि और सतत ग्रामीण विकास की दिशा में कार्यरत है।'
+          )}</p>
+          <p>{t(
+            'Our mission is to encourage a transition towards natural, chemical free, climate resilient and regenerative agriculture while protecting the ecological resources that sustain rural livelihoods and future generations.',
+            'हमारा मिशन उन पारिस्थितिक संसाधनों की रक्षा करते हुए जो ग्रामीण आजीविका और भावी पीढ़ियों का आधार हैं, प्राकृतिक, रसायन-मुक्त, जलवायु अनुकूल और पुनर्योजी कृषि की ओर बदलाव को प्रोत्साहित करना है।'
+          )}</p>
           <div className="about-stats-row cin-box">
             {[['2013',t('Established','स्थापित')],['100+',t('Women Empowered','महिलाएं सशक्त')],['20+',t('Natural Products','प्राकृतिक उत्पाद')],['Bhopal',t('Madhya Pradesh','मध्य प्रदेश')]].map(([n,l])=>(
               <div key={l} className="astat"><span className="anum">{n}</span><span className="albl">{l}</span></div>
