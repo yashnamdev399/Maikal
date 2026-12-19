@@ -11,6 +11,7 @@ const LINKS = [
   { to: '/admin/collaborations', label: '🤝 Collaborations' },
   { to: '/admin/testimonials',  label: '⭐ Testimonials' },
   { to: '/admin/messages',      label: '💬 Messages' },
+  { to: '/admin/settings',      label: '🔒 Change Password' },
 ];
 
 export default function AdminLayout({ children }) {

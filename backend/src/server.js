@@ -111,7 +111,18 @@ if (serveFrontend) {
 }
 
 app.use((req, res) => res.status(404).json({ success: false, message: 'Route not found.' }));
-app.use((err, req, res, next) => res.status(500).json({ success: false, message: 'Server error.' }));
+app.use((err, req, res, next) => {
+  if (err && err.code === 'LIMIT_FILE_SIZE') {
+    return res.status(413).json({
+      success: false,
+      message: 'File is too large! Please upload a smaller file.',
+    });
+  }
+  return res.status(err?.status || 500).json({
+    success: false,
+    message: err?.message || 'Server error.',
+  });
+});
 
 const PORT = process.env.PORT || 5000;
 const start = async () => {

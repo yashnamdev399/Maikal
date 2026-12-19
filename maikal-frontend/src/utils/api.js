@@ -95,8 +95,21 @@ async function request(method, path, body, isFormData = false) {
     body: reqBody,
   });
 
-  const data = await res.json();
-  if (!data.success) throw new Error(data.message || 'Request failed');
+  if (res.status === 401 && token && !path.includes('/auth/login')) {
+    window.dispatchEvent(new Event('maikal:unauthorized'));
+    throw new Error('Session expired. Please login again.');
+  }
+
+  let data;
+  try {
+    data = await res.json();
+  } catch {
+    if (res.status === 413) {
+      throw new Error('File is too large! Maximum allowed PDF size is 100 MB.');
+    }
+    throw new Error(`Request failed (${res.status}). Please try again.`);
+  }
+  if (!res.ok || !data.success) throw new Error(data.message || 'Request failed');
 
   // Cache successful public GET responses
   if (method === 'GET' && !token) {

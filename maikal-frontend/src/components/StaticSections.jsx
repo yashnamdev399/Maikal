@@ -69,27 +69,65 @@ export function TrustStrip() {
 }
 
 /* ── Process Section ── */
+const PROCESS_ICONS = {
+  seeds: (
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M12 22V10" />
+      <path d="M12 14C12 10 8.5 7 3 7c0 5.5 3 9 9 9" />
+      <path d="M12 11C12 7 15.5 4 21 4c0 5.5-3 9-9 9" />
+    </svg>
+  ),
+  farming: (
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M2 22h20" />
+      <path d="M7 22V8a5 5 0 0 1 10 0v14" />
+      <path d="M12 2v4" />
+      <path d="M7 13h10" />
+    </svg>
+  ),
+  handmade: (
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M18 11V6a2 2 0 0 0-4 0v5" />
+      <path d="M14 10V4a2 2 0 0 0-4 0v6" />
+      <path d="M10 10.5V6a2 2 0 0 0-4 0v8" />
+      <path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.9-5.9-2.3L3.3 16.9a2 2 0 0 1 2.8-2.8L8 16" />
+    </svg>
+  ),
+  packaging: (
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+      <path d="m7.5 4.27 9 5.15" />
+      <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" />
+      <path d="m3.3 7 8.7 5 8.7-5" />
+      <path d="M12 22V12" />
+    </svg>
+  ),
+  home: (
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+      <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+      <polyline points="9 22 9 12 15 12 15 22" />
+    </svg>
+  ),
+};
+
 export function ProcessSection() {
   const { t } = useLang();
   const steps = [
-    { icon:'🌱', en:'Heirloom Seeds',      hi:'पारंपरिक बीज',           den:'Traditional seed varieties, no GMO, no hybrids — saved from season to season.',  dhi:'पारंपरिक बीज किस्में, कोई GMO नहीं — मौसम दर मौसम संरक्षित।' },
-    { icon:'🌾', en:'Natural Farming',     hi:'प्राकृतिक खेती',         den:'Grown by Narmada basin farmers using biological inputs, traditional wisdom & chemical free practices',       dhi:'नर्मदा जल-ग्रहण क्षेत्र के किसानों द्वारा पारंपरिक ज्ञान, जैविक एवं रसायन-मुक्त कृषि पद्धतियों के माध्यम से संवर्धित।' },
-    { icon:'👐', en:'Handmade Processing', hi:'हस्तनिर्मित प्रसंस्करण', den:'Stone-ground, sun-dried, winnowed — traditional methods that protect flavour & authenticity.',  dhi:'पत्थर पर पिसा, धूप में सुखाया — पारंपरिक तरीके जो स्वाद की रक्षा करते हैं।' },
-    { icon:'📦', en:'Careful Packaging',   hi:'सावधानीपूर्ण पैकेजिंग',  den:'Hygienic, minimal, honest. No fancy wrapping — just what protects the product.',dhi:'स्वच्छ, न्यूनतम, ईमानदार। कोई फैंसी रैपिंग नहीं।' },
-    { icon:'🏠', en:'To Your Home',        hi:'आपके घर तक',             den:'Direct delivery. No middlemen. Every rupee reaches the farmer/SHG who grew it.',      dhi:'सीधी डिलीवरी। कोई बिचौलिया नहीं।' },
+    { key:'seeds',     en:'Heirloom Seeds',      hi:'पारंपरिक बीज',           den:'Traditional seed varieties, no GMO, no hybrids — saved from season to season.',  dhi:'पारंपरिक बीज किस्में, कोई GMO नहीं — मौसम दर मौसम संरक्षित।' },
+    { key:'farming',   en:'Natural Farming',     hi:'प्राकृतिक खेती',         den:'Grown by Narmada basin farmers using biological inputs, traditional wisdom & chemical free practices.', dhi:'नर्मदा जल-ग्रहण क्षेत्र के किसानों द्वारा पारंपरिक ज्ञान, जैविक एवं रसायन-मुक्त कृषि पद्धतियों के माध्यम से संवर्धित।' },
+    { key:'handmade',  en:'Handmade Processing', hi:'हस्तनिर्मित प्रसंस्करण', den:'Stone-ground, sun-dried, winnowed — traditional methods that protect flavour & authenticity.',  dhi:'पत्थर पर पिसा, धूप में सुखाया — पारंपरिक तरीके जो स्वाद की रक्षा करते हैं।' },
+    { key:'packaging', en:'Careful Packaging',   hi:'सावधानीपूर्ण पैकेजिंग',  den:'Hygienic, minimal, honest. No fancy wrapping — just what protects the product.',dhi:'स्वच्छ, न्यूनतम, ईमानदार। कोई फैंसी रैपिंग नहीं।' },
+    { key:'home',      en:'To Your Home',        hi:'आपके घर तक',             den:'Direct delivery. No middlemen. Every rupee reaches the farmer/SHG who grew it.',      dhi:'सीधी डिलीवरी। कोई बिचौलिया नहीं।' },
   ];
   return (
     <section className="process-section">
-      <div className="section-header">
-        <span className="section-tag">{t('Our Process','हमारी प्रक्रिया')}</span>
+      <div className="process-header">
         <h2>{t('From Farm to Your Kitchen','बीज से आपकी रसोई तक')}</h2>
-        <p>{t('Every product you receive travels a careful five-step journey — nothing added, nothing sprayed, nothing rushed.','आपको मिलने वाला हर उत्पाद एक सावधानीपूर्ण पाँच-चरण की यात्रा से गुजरता है।')}</p>
-        <div className="section-divider"/>
+        <div className="process-divider"/>
       </div>
       <div className="process-steps">
         {steps.map((s, i) => (
           <div key={s.en} className="process-step">
-            <div className="process-icon">{s.icon}</div>
+            <div className="process-icon">{PROCESS_ICONS[s.key]}</div>
             {i < steps.length - 1 && <div className="process-connector"/>}
             <h3>{t(s.en, s.hi)}</h3>
             <p>{t(s.den, s.dhi)}</p>
@@ -173,9 +211,9 @@ export function Testimonials() {
   return (
     <section className="testimonials-section">
       <div className="section-header">
-        <span className="section-tag">{t('Customer Love','ग्राहक प्रेम')}</span>
-        <h2>{t('What Families Say','परिवार क्या कहते हैं')}</h2>
-        <p>{t('Real stories from households who switched to natural, farm-fresh products.','उन परिवारों की असली कहानियाँ जिन्होंने प्राकृतिक उत्पाद अपनाए।')}</p>
+        <span className="section-tag">{t('Customer Love','आत्मीय अनुभव')}</span>
+        <h2>{t('What Families Say','परिवारों का विश्वास')}</h2>
+        <p>{t('Real stories from households who switched to natural, farm-fresh products.','प्राकृतिक कृषि उत्पादों का उपयोग करने वाले परिवारों के अनुभव एवं विचार')}</p>
         <div className="section-divider"/>
       </div>
 

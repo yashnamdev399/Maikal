@@ -3,9 +3,11 @@ import Footer    from '../components/Footer';
 import ToastContainer from '../components/Toast';
 import AnnouncementBar from '../components/AnnouncementBar';
 import HeroSlider from '../components/HeroSlider';
+import FocusAreasSection from '../components/FocusAreasSection';
 import StoriesSection  from '../components/StoriesSection';
 import FarmCarousel    from '../components/FarmCarousel';
 import CollaborationSection from '../components/CollaborationSection';
+import BePartOfChange from '../components/BePartOfChange';
 import ContactSection  from '../components/ContactSection';
 import {
   StatsStrip, FeaturesStrip, TrustStrip, ProcessSection,
@@ -22,15 +24,15 @@ export default function HomePage() {
       <Navbar />
       <HeroSlider />
       <StatsStrip />
-      <FeaturesStrip />
       <TrustStrip />
-      <ProcessSection />
       <PromoBanner />
       <StoriesSection />
       <TrustBadges />
-      <FarmCarousel />
+      <FocusAreasSection />
       <AboutSection />
+      <FarmCarousel />
       <CollaborationSection />
+      <BePartOfChange />
       <ContactSection />
       <Footer />
     </>

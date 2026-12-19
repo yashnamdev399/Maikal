@@ -19,10 +19,10 @@ export default function Navbar() {
 
   const navLinks = [
     { href: '/#home',        en: 'Home',           hi: 'होम' },
-    { href: '/activities',   en: 'Our Activities',  hi: 'हमारी गतिविधियां' },
+    { href: '/activities',   en: 'Activities',  hi: 'गतिविधियां' },
     { href: '/publications', en: 'Publications',    hi: 'प्रकाशन' },
     // { href: '/#stories',     en: 'Stories',         hi: 'कहानियाँ' },
-    { href: '/products',     en: 'Our Products',   hi: 'हमारे उत्पाद' },
+    { href: '/products',     en: 'Products',   hi: 'उत्पाद' },
     { href: '/#about',       en: 'About',           hi: 'हमारे बारे में' },
     { href: '/#contact',     en: 'Contact',         hi: 'संपर्क' },
   ];
@@ -30,7 +30,7 @@ export default function Navbar() {
   return (
     <nav className={`navbar${scrolled ? ' scrolled' : ''}`} id="navbar">
       <Link to="/" className="nav-logo">
-        <img src="/images/Maikal Logo.png" alt="Maikal" style={{ height: 50, width: 160 }}
+        <img src="/images/Maikal Logo.png" alt="Maikal Natural Foundation" style={{ height: 50, width: 'auto', objectFit: 'contain' }}
           onError={e => { e.target.style.display = 'none'; }} />
       </Link>
 

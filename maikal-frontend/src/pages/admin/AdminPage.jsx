@@ -12,6 +12,7 @@ import PublicationsTab from './tabs/PublicationsTab';
 import HeroTab        from './tabs/HeroTab';
 import CollaborationsTab from './tabs/CollaborationsTab';
 import TestimonialsTab from './tabs/TestimonialsTab';
+import SettingsTab     from './tabs/SettingsTab';
 
 function ProtectedRoute({ children }) {
   const { isAuth } = useAuth();
@@ -36,6 +37,7 @@ export default function AdminPage() {
               <Route path="hero"         element={<HeroTab />} />
               <Route path="collaborations" element={<CollaborationsTab />} />
               <Route path="testimonials" element={<TestimonialsTab />} />
+              <Route path="settings"     element={<SettingsTab />} />
             </Routes>
           </AdminLayout>
         </ProtectedRoute>
